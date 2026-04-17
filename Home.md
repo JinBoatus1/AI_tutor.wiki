@@ -10,10 +10,9 @@ Welcome to **AI Tutor** — an AI-powered learning platform that provides step-b
 
 1. Open the website
 2. (Optional) Click **Sign in with Google** to save your progress and chat history
-3. Choose a feature from the navigation bar:
-   - **Learning Mode** — Interactive AI tutoring
-   - **Auto Grader** — Submit answers for instant feedback
-   - **My Learning Bar** — Track what you've learned
+3. Go to **[[My Learning Bar]]** first — mark the chapters and sections you've already mastered. This tells the AI what you know so it can teach at the right level.
+4. Open **[[Learning Mode]]** to start an interactive tutoring session
+5. Use **[[Auto Grader]]** to submit answers and get instant feedback
 
 ---
 

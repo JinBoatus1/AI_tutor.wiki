@@ -35,7 +35,21 @@ See [[Sign In and Account]] for details.
 
 ## Recommended Workflow
 
-1. Go to **My Learning Bar** and mark the chapters you've already learned
-2. Open **Learning Mode** and start a conversation — the AI will diagnose your level first
-3. After studying, use **Auto Grader** to check your work
-4. Return to **My Learning Bar** to update your progress
+### Step 1: Set up your Learning Bar (do this first!)
+
+Before using any other feature, go to **[[My Learning Bar]]** and check off all the chapters and sections you've already mastered. This is important because:
+- The AI tutor uses your progress to decide what level to teach at
+- It avoids re-explaining concepts you already know
+- It focuses on the topics you actually need help with
+
+### Step 2: Start a Learning Mode session
+
+Open **[[Learning Mode]]** and start a conversation. The AI will ask you a few diagnostic questions, then begin teaching based on your current level and what you want to study.
+
+### Step 3: Check your work with Auto Grader
+
+After studying, use **[[Auto Grader]]** to submit your answers (typed or handwritten photos) and get instant feedback.
+
+### Step 4: Update your progress
+
+Return to **[[My Learning Bar]]** and mark any new sections you've mastered. This keeps the AI up to date for your next session.
