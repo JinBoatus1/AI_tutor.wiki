@@ -1,37 +1,158 @@
 # Auto Grader
 
-Auto Grader lets you submit your answers (text or images) and receive instant AI-powered feedback and grading.
+Auto Grader lets you upload a question paper and an answer paper, then returns per-question scores with a single grading request.
 
-## How to Use
+## Current UI
 
-1. Click **Auto Grader** in the navigation bar
-2. Fill in the fields:
-   - **Grading prompt** — Describe the question or what you want graded (e.g., "Grade this proof of mathematical induction for n >= 1")
-   - **Student text answer** — Type or paste your written answer here
-   - **Images** (optional) — Click "Choose images" to upload photos of handwritten work
-3. Click **Run Auto Grader**
-4. The grading result will appear below
+The current Auto Grader page contains:
 
-## Input Options
+- one upload box for the question paper
+- one upload box for the answer paper
+- one `Start Grading` button
 
-| Input | Description | Required? |
-|-------|------------|-----------|
-| Grading prompt | The question or grading instructions | Recommended |
-| Student text answer | Your typed answer | Either text or images |
-| Images | Photos of handwritten work, diagrams, etc. | Either text or images |
+Supported file types for both inputs:
 
-You can combine text and images. For example, type a partial answer and attach a photo of your diagram.
+- `.pdf`
+- `.jpg`
+- `.jpeg`
+- `.png`
 
-## What the Grading Result Includes
+The backend also accepts other image formats supported by Pillow, but the formats above are the tested ones.
 
-- Whether your answer is correct, partially correct, or incorrect
-- Specific feedback on what you did well and what needs improvement
-- Suggestions for how to fix mistakes
-- The expected approach or key steps you may have missed
+## How It Works
 
-## Tips
+1. Upload the question file.
+2. Upload the answer file.
+3. Click `Start Grading`.
+4. The backend pairs the question and answer content.
+5. A single LLM call scores all detected questions.
+6. The page shows each question score.
+7. If every question is graded with an absolute score, the UI also shows the total score.
 
-- Include the full question in the grading prompt for the most accurate feedback
-- For handwritten answers, make sure the photo is clear and well-lit
-- You can upload multiple images at once (e.g., multi-page answers)
-- The grader works best when you provide context about which chapter or topic the question is from
+If at least one question falls back to percentage mode, the UI shows only the per-question scores and does not compute a total.
+
+## API Contract
+
+The public entry point is defined in `public_api.py`:
+
+- request model: `AutoGraderGradeRequest`
+- response model: `AutoGraderGradeResponse`
+- helper function: `grade_paper_once(request)`
+
+File:
+
+- `backend/AutoGrader/public_api.py`
+
+### Request Fields
+
+`AutoGraderGradeRequest` uses the following fields:
+
+- `paper_id: string`
+  - A traceable identifier for the submission
+- `question_source: string`
+  - Path to the question paper file
+- `answer_source: string`
+  - Path to the answer paper file
+
+### Response Fields
+
+`AutoGraderGradeResponse` returns:
+
+- `paper_id: string`
+  - Echoes the original request id
+- `pair_count: int`
+  - Number of matched question-answer pairs
+- `temp_dir: string | null`
+  - Internal temporary directory for cropped pair PDFs
+  - The web API removes this directory after the request finishes
+- `pairs: list[string]`
+  - Normalized question labels, for example `['5', '6']`
+- `scores: dict[string, AutoGraderScoreItem]`
+  - Question label -> score object
+- `all_absolute: bool`
+  - `true` only when every question has an absolute score
+- `total_score: float | null`
+  - Sum of absolute scores when `all_absolute = true`
+- `total_max_score: float | null`
+  - Sum of full marks when `all_absolute = true`
+
+### Score Item
+
+`AutoGraderScoreItem` contains:
+
+- `score: float`
+  - The awarded score
+- `mode: "absolute" | "percentage"`
+  - `absolute`: the model identified or inferred full marks for the question
+  - `percentage`: the model could not determine full marks, so it returned a percentage score
+- `max_score: float | null`
+  - Full marks for the question when `mode = "absolute"`
+
+## Grading Rule
+
+The grader tries to determine the full marks for each question before scoring.
+
+- If full marks are found or can be inferred:
+  - the score is returned in `absolute` mode
+  - `score` and `max_score` are both shown
+- If full marks cannot be determined:
+  - the score is returned in `percentage` mode
+  - `score` is shown as a 0-100 percentage
+  - `max_score` is `null`
+
+## Example
+
+The example below uses the test assets `Q5Q6.jpg` and `Answer.jpg`.
+
+```python
+import asyncio
+
+from AutoGrader.public_api import AutoGraderGradeRequest, grade_paper_once
+
+
+async def main() -> None:
+    request = AutoGraderGradeRequest(
+        paper_id="demo-q5q6",
+        question_source=r"h:\work_space\AI_tutor\backend\AutoGrader\test_pdfs\Q5Q6.jpg",
+        answer_source=r"h:\work_space\AI_tutor\backend\AutoGrader\test_pdfs\Answer.jpg",
+    )
+
+    response = await grade_paper_once(request)
+
+    print("paper_id:", response.paper_id)
+    print("pair_count:", response.pair_count)
+    print("pairs:", response.pairs)
+    print("scores:")
+    for qid, item in response.scores.items():
+        if item.mode == "absolute" and item.max_score is not None:
+            print(f"  Q{qid}: {item.score}/{item.max_score}")
+        else:
+            print(f"  Q{qid}: {item.score}%")
+
+    if response.all_absolute and response.total_score is not None and response.total_max_score is not None:
+        print("total:", f"{response.total_score}/{response.total_max_score}")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+## Example Output
+
+```text
+paper_id: demo-q5q6
+pair_count: 2
+pairs: ['5', '6']
+scores:
+  Q5: 14.0/16.0
+  Q6: 2.0/14.0
+total: 16.0/30.0
+```
+
+If any question is returned in percentage mode, the `total` line is omitted.
+
+## Notes
+
+- The API removes uploaded temporary files after grading.
+- The API also removes the generated cropped pair directory after the request finishes.
+- For the most stable results, use clear scans or well-cropped images.
