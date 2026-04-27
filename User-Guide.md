@@ -1,4 +1,4 @@
-# User Guide
+
 
 > **Maintainers:** Treat this as the only end-user page in the repo. Edit `docs/wiki/User-Guide.md` on `main`, then copy the full content into the GitHub Wiki **User Guide** page (or the Wiki **Home**).
 
