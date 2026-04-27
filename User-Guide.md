@@ -1,6 +1,7 @@
 ---
 
 ## What is AI Tutor?
+<img width="769" height="533" alt="image" src="https://github.com/user-attachments/assets/e55d2688-af60-4179-bc81-3f32c01ebdda" />
 
 AI Tutor is a web app for **college-level math** study. It connects a **chat tutor** to a **textbook outline** (built-in **FOCS / FCOS** or a **PDF** you upload after sign-in), shows **book page images** next to the chat, and includes an **Auto Grader** that scores a **question file** plus your **answer file** (PDF or images).
 
