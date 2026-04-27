@@ -7,8 +7,8 @@ My Learning Bar shows your learning progress against the full textbook outline. 
 
 1. Click **My Learning Bar** in the navigation bar
 2. You'll see the complete textbook tree (all chapters and sections)
-3. Click any topic with a section number (e.g., "5.2 Induction and Well-ordering") to toggle it as **Learned** or **Not Learned**
-4. Your progress is saved automatically
+3. Click any topic with a section number to jump directly to the corresponding textbook section
+4. Click the topic bubble to mark it as Learned.(output will not include formular not learned)
 
 ## Interface Elements
 
