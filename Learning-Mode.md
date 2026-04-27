@@ -1,5 +1,5 @@
 # Learning Mode — User guide
-<img width="1271" height="679" alt="image" src="https://github.com/user-attachments/assets/0fd1cebd-ef0e-49f6-a58d-69baf91a5a11" />
+<img width="1276" height="675" alt="image" src="https://github.com/user-attachments/assets/450eacb4-2c32-40d1-87a3-f0c076e9ccf9" />
 
 For **end users**: how to use the UI and understand page numbers vs chat. Technical details: [learning-mode-dev-en.md](./learning-mode-dev-en.md).
 
