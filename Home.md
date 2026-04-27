@@ -50,6 +50,7 @@ While signed in, the top bar also shows your **avatar / name** and **Sign out**.
 ---
 
 # Learning Mode — detailed use
+<img width="1280" height="674" alt="image" src="https://github.com/user-attachments/assets/15242a43-174b-4211-9c61-12a447d6555a" />
 
 Learning Mode is the main study screen. Layout: **left** outline, **center** book pages, **right** chat.
 
@@ -128,6 +129,7 @@ The app also exposes a **full page** just for the outline: open path **`/learnin
 ---
 
 # Auto Grader — detailed use
+<img width="410" height="328" alt="image" src="https://github.com/user-attachments/assets/a031869b-f560-4ae6-9d40-8d335af6343a" />
 
 Auto Grader scores your **submitted work** against a **question file** (homework or exam image/PDF) and a separate **answer file** (your work).
 
@@ -156,6 +158,7 @@ Auto Grader scores your **submitted work** against a **question file** (homework
 ---
 
 # My profile — detailed use
+<img width="572" height="659" alt="image" src="https://github.com/user-attachments/assets/abda6457-cd83-43e1-bd47-3e2128379a00" />
 
 **My profile** is only available after you **open it while signed in**. If you are logged out, clicking it opens the **Sign in** flow.
 
