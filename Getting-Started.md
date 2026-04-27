@@ -1,55 +1,104 @@
 # Getting Started
 
+> **For maintainers:** GitHub Wiki pages live in the wiki repo, not in `main`. Copy this file into your wiki **Getting Started** page when you publish updates. In-repo copy: `docs/wiki/Getting-Started.md`.
+
+---
+
 ## What is AI Tutor?
 
-AI Tutor is a free, AI-powered study tool designed for college-level math and computer science courses. It currently supports the **Foundations of Computer Science (FOCS)** textbook and provides:
+**AI Tutor** is a web app for college-level **math** study. It matches questions to your **textbook outline** (built-in **FOCS / FCOS** or an uploaded book when signed in), shows **relevant book pages** next to the chat, and can **grade** typed or image answers.
 
-- **Step-by-step teaching** based on Polya's problem-solving method
-- **Auto grading** for text and image-based answers
-- **Learning progress tracking** tied to your textbook chapters
+---
 
-## Opening the App
+## Open the app
 
-Visit [ai-tutor-e7f2.vercel.app](https://ai-tutor-e7f2.vercel.app/) in any modern browser (Chrome, Firefox, Safari, Edge).
+- **Public demo (if deployed):** use the URL your team publishes (for example a Vercel frontend + API on Render).  
+- **Local development:** see the root [`README.md`](../../README.md) — backend on `http://localhost:8000`, frontend Vite on `http://localhost:5173` (or the next free port).
 
-## Navigation
+Use a current browser (Chrome, Firefox, Safari, Edge).
 
-The top navigation bar has four buttons:
+---
 
-| Button | What it does |
-|--------|-------------|
-| **Home** | Landing page with feature overview |
-| **Auto Grader** | Submit answers and get AI feedback |
-| **Learning Mode** | Start an interactive tutoring session |
-| **My Learning Bar** | View and update your chapter-by-chapter progress |
+## Top navigation
+
+| Item | What it does |
+|------|----------------|
+| **Home** | Landing page and entry to Learning Mode |
+| **Auto Grader** | Upload question + answer files (PDF or images) and get scores |
+| **Learning Mode** | Interactive tutor: outline + textbook preview + chat |
+| **My profile** | Account, textbook uploads, settings (sign-in required) |
+
+> **Note:** There is also a **Learning progress** page at route `/learning-bar` in the app for a full-page outline view; in **Learning Mode**, the same outline appears as the **left sidebar**.
+
+---
 
 ## Do I need to sign in?
 
-**No.** You can use all features without signing in. However, signing in with Google gives you:
+**No** — you can open **Learning Mode** and **Auto Grader** without an account.
 
-- Chat history saved across sessions
-- Learning progress synced to the cloud
-- Ability to pick up where you left off
+**Signing in** (e.g. Google via Firebase) adds:
 
-See [[Sign In and Account]] for details.
+- Saved **chat history** (when the backend and DB are configured)
+- **Learning progress** synced with your account
+- **Uploaded textbooks** under **My profile**
 
-## Recommended Workflow
+Details: [`docs/firebase.md`](../firebase.md).
 
-### Step 1: Set up your Learning Bar (do this first!)
+---
 
-Before using any other feature, go to **[[My Learning Bar]]** and check off all the chapters and sections you've already mastered. This is important because:
-- The AI tutor uses your progress to decide what level to teach at
-- It avoids re-explaining concepts you already know
-- It focuses on the topics you actually need help with
+## Learning Mode in 30 seconds
 
-### Step 2: Start a Learning Mode session
+Three columns:
 
-Open **[[Learning Mode]]** and start a conversation. The AI will ask you a few diagnostic questions, then begin teaching based on your current level and what you want to study.
+1. **Left — Learning progress** — Chapter/section tree with **printed book page numbers** in parentheses. Dots mark learned / not learned. Click a **section title** (with pages) to open that range in the center.
+2. **Center — Textbook panel** — Page images for the matched section. **Pages** in the header are **book pages** (same as the tree). **Prev / Next** “Page x of y” is the **image index** in the current batch, not the book page number.
+3. **Right — Chat** — Ask questions; attach images or PDFs; use **Start a new question** to reset the session.
 
-### Step 3: Check your work with Auto Grader
+**Longer user guide (English):** [`docs/learning-mode-user-en.md`](../learning-mode-user-en.md)  
+**中文用户指南:** [`docs/learning-mode-user.md`](../learning-mode-user.md)  
+**Developers / ops:** [`docs/learning-mode-dev-en.md`](../learning-mode-dev-en.md) · [`docs/learning-mode-dev.md`](../learning-mode-dev.md)
 
-After studying, use **[[Auto Grader]]** to submit your answers (typed or handwritten photos) and get instant feedback.
+---
 
-### Step 4: Update your progress
+## Recommended workflow
 
-Return to **[[My Learning Bar]]** and mark any new sections you've mastered. This keeps the AI up to date for your next session.
+### 1) (Optional) Sign in
+
+If you want history and cloud sync, sign in from the banner or **My profile**.
+
+### 2) Set learning progress
+
+In **Learning Mode**, use the **left tree**: mark sections you already know. That helps the tutor stay at the right level.
+
+### 3) Study in Learning Mode
+
+- Click a section to read pages in the center, then ask in the chat.  
+- Or ask directly in chat; the app may match a section and load pages.
+
+### 4) Check work with Auto Grader
+
+Upload your question file and answer file; review per-question scores.
+
+### 5) Update progress again
+
+Mark newly mastered sections in the left tree so the next session stays accurate.
+
+---
+
+## Troubleshooting (users)
+
+| Problem | What to try |
+|---------|-------------|
+| “Failed to fetch” on HTTPS site | The site may be calling an `http://` API; an admin must serve the API over HTTPS and set `VITE_API_URL` correctly. |
+| Book pages never load | Backend or textbook PDF may be unavailable; try again later or ask the maintainer. |
+| **My profile** does nothing | You need to sign in first. |
+
+---
+
+## For developers
+
+Clone the repo, configure `backend/.env`, run FastAPI and Vite as in [`README.md`](../../README.md). API and deploy notes: [`docs/learning-mode-dev-en.md`](../learning-mode-dev-en.md).
+
+---
+
+*Last aligned with the `main` branch app structure (nav: Home · Auto Grader · Learning Mode · My profile).*
