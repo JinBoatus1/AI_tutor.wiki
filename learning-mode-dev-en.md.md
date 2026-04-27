@@ -1,7 +1,5 @@
 # Learning Mode — Developer / ops guide
 
-For **developers and operators**: APIs, code map, deploy, troubleshooting. User-facing copy: [learning-mode-user-en.md](./learning-mode-user-en.md).
-
 ---
 
 ## 1. Responsibilities
