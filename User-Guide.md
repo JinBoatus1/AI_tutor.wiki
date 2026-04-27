@@ -95,7 +95,7 @@ Auto Grader compares a **question** file (homework or exam) to your **answer** f
 3. **Start grading** and wait until it finishes.
 4. Read **per-question** scores and any **total** shown.
 
-If it fails, read the **red** error (missing file, network, file too large, server error). Try smaller PDFs or images. Use this for **quick feedback** on written work; full lessons with the textbook are in **Learning Mode**.
+*Auto Grader is still in develop
 
 ---
 
