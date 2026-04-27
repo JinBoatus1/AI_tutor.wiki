@@ -12,7 +12,7 @@
 
 ## Open the app
 
-- **Public demo (if deployed):** use the URL your team publishes (for example a Vercel frontend + API on Render).  
+- **Public demo :https://ai-tutor-e7f2.vercel.app/.  
 - **Local development:** see the root [`README.md`](../../README.md) — backend on `http://localhost:8000`, frontend Vite on `http://localhost:5173` (or the next free port).
 
 Use a current browser (Chrome, Firefox, Safari, Edge).
