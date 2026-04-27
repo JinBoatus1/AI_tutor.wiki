@@ -47,6 +47,7 @@ When signed in, the bar shows your **avatar / name** and **Sign out**.
 ---
 
 ## Learning Mode
+<img width="1276" height="677" alt="image" src="https://github.com/user-attachments/assets/90a265c4-0b9e-484a-bb3f-de4ea84f9679" />
 
 This is the main study screen: **left** = outline (learning progress), **center** = book pages, **right** = chat.
 
@@ -84,6 +85,7 @@ Add **`/learning-bar`** to your app URL (e.g. `https://yoursite.example/learning
 ---
 
 ## Auto Grader
+<img width="434" height="339" alt="image" src="https://github.com/user-attachments/assets/7323c55c-23ca-47b7-a09f-29d99b1c8910" />
 
 Auto Grader compares a **question** file (homework or exam) to your **answer** file. Both are usually **PDF** or **image** (see limits on the page and in the backend).
 
@@ -97,6 +99,7 @@ If it fails, read the **red** error (missing file, network, file too large, serv
 ---
 
 ## My profile
+<img width="572" height="659" alt="image" src="https://github.com/user-attachments/assets/c85fb927-2005-47b8-bf78-55127a473a02" />
 
 Only when **signed in** (otherwise the app opens sign-in).
 
