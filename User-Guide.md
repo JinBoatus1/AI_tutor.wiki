@@ -1,7 +1,3 @@
-
-
-> **Maintainers:** Treat this as the only end-user page in the repo. Edit `docs/wiki/User-Guide.md` on `main`, then copy the full content into the GitHub Wiki **User Guide** page (or the Wiki **Home**).
-
 ---
 
 ## What is AI Tutor?
@@ -120,18 +116,4 @@ Only when **signed in** (otherwise the app opens sign-in).
 
 ---
 
-## Common questions and issues
 
-| Question / issue | What to do |
-|------------------|------------|
-| **Do I need an account?** | No for Learning Mode and Auto Grader. Yes for cloud sync, saved history (if deployed), and My profile. |
-| **“Pages 145–160” vs “Page 3 of 12”** | The first = **printed** range. “Page 3 of 12” = **3rd image** of 12 in **this** batch, not a printed page. |
-| **Book didn’t switch after upload** | Check **My profile** → current textbook, then re-open **Learning Mode**. **Sync** the list if it looks broken. |
-| **Grader says error** | You must provide **both** files; read the red message. Check size and format. |
-| **App can’t reach API / mixed content** | Needs correct HTTPS and API URL; ask the administrator. |
-| **Chinese 界面说明** | 仓库内 `docs/learning-mode-user.md` |
-| **Developers (API, env, code map)** | `docs/learning-mode-dev.md` / `docs/learning-mode-dev-en.md` |
-
----
-
-*If the live deployment differs from this document, follow the on-screen UI and your host’s support.*
