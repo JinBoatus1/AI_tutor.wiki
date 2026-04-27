@@ -26,7 +26,7 @@ Use a **modern browser** (Chrome, Firefox, Safari, Edge). If you see a **mixed c
 | Link | Who can use it | What happens |
 |------|----------------|--------------|
 | **Home** | Everyone | Landing page; buttons to start **Learning Mode** or **Sign in**. |
-| **Learning Mode** | Everyone | Opens the three-column tutor (outline + book + chat). |
+| **Learning Mode** | Everyone | Opens the tree-column tutor (outline + book + chat). |
 | **Auto Grader** | Everyone | Opens the grader: upload **question** + **answer** files. |
 | **My profile** | Signed-in users | Opens profile. If you are **not** signed in, the app opens the **Sign in** modal instead of the page. |
 
@@ -208,10 +208,3 @@ Auto Grader scores your **submitted work** against a **question file** (homework
 
 ---
 
-## Where this document lives in the repo
-
-- **`docs/wiki/Getting-Started.md`** — edit here, then paste the relevant sections into **GitHub Wiki** so the wiki and repository stay aligned.
-
----
-
-*This guide matches the `main` branch behavior for navigation, Learning Mode, Auto Grader, and My profile. If the live product differs, prefer the deployed UI.*
