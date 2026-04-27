@@ -1,13 +1,3 @@
-### [Home](Home)
-
-* [[Getting Started]]
-* [[Learning Mode]]
-* [[My Learning Bar]]
-* [[Auto Grader]]
-* [[FAQ]]
-* [[Sign In and Account]]
-# AI Tutor - User Guide
-
 Welcome to **AI Tutor** — an AI-powered learning platform that provides step-by-step tutoring, auto grading, and personalized learning progress tracking.
 
 **Live site:** [ai-tutor-e7f2.vercel.app](https://ai-tutor-e7f2.vercel.app/)
