@@ -1,213 +1,137 @@
-# Getting Started
+# User Guide
 
-> **For GitHub Wiki:** copy from “## What is AI Tutor?” through the end into your wiki **Getting Started** page (or keep the note block if you like). Source in repo: `docs/wiki/Getting-Started.md`.
+> **Maintainers:** Treat this as the only end-user page in the repo. Edit `docs/wiki/User-Guide.md` on `main`, then copy the full content into the GitHub Wiki **User Guide** page (or the Wiki **Home**).
 
 ---
 
 ## What is AI Tutor?
 
-AI Tutor is a web app for **college-level math** study. It connects a **chat tutor** to your **textbook outline** (built-in **FOCS / FCOS** or a PDF you upload after sign-in), can show **book pages** next to the chat, and includes an **Auto Grader** that scores **question + answer** files (PDF or images).
+AI Tutor is a web app for **college-level math** study. It connects a **chat tutor** to a **textbook outline** (built-in **FOCS / FCOS** or a **PDF** you upload after sign-in), shows **book page images** next to the chat, and includes an **Auto Grader** that scores a **question file** plus your **answer file** (PDF or images).
 
-You do **not** need an account to use **Learning Mode** or **Auto Grader**. Signing in unlocks **saved chat**, **synced progress**, and **custom textbooks** on **My profile**.
+You do **not** need an account for **Learning Mode** or **Auto Grader**. Signing in unlocks **saved chat** (when the deployment supports it), **synced learning progress**, and **My profile** (custom textbooks, appearance, account).
 
 ---
 
 ## How to open the app
 
-1. Open the URL your team publishes (for example a static frontend + API on another host), **or**
-2. Run locally: clone the repository, then start the backend (`uvicorn`) and frontend (`npm run dev`) as described in the root **README**.
+1. Open the URL your team publishes, **or**
+2. **Run locally:** clone the repo, start the backend (`uvicorn`) and frontend (`npm run dev`) as in the root **README**.
 
-Use a **modern browser** (Chrome, Firefox, Safari, Edge). If you see a **mixed content** or API warning, the site may be misconfigured—ask your administrator (HTTPS API + correct `VITE_API_URL`).
+Use a **modern browser** (Chrome, Firefox, Safari, Edge). If you see **mixed content** or API errors, the deployment may be wrong (HTTPS, `VITE_API_URL`)—contact whoever hosts the app.
 
 ---
 
-## Top navigation — what each link does
+## Top navigation
 
-| Link | Who can use it | What happens |
+| Link | Who can use it | What it does |
 |------|----------------|--------------|
-| **Home** | Everyone | Landing page; buttons to start **Learning Mode** or **Sign in**. |
-| **Learning Mode** | Everyone | Opens the tree-column tutor (outline + book + chat). |
-| **Auto Grader** | Everyone | Opens the grader: upload **question** + **answer** files. |
-| **My profile** | Signed-in users | Opens profile. If you are **not** signed in, the app opens the **Sign in** modal instead of the page. |
+| **Home** | Everyone | Landing; entry points to **Learning Mode** and **Sign in**. |
+| **Learning Mode** | Everyone | Main tutor: **outline** + **book** + **chat** (three columns). |
+| **Auto Grader** | Everyone | Upload **question** and **answer** files for automatic scoring. |
+| **My profile** | **Signed in only** (if not signed in, opens sign-in) | Textbooks, appearance, account. |
 
-While signed in, the top bar also shows your **avatar / name** and **Sign out**.
+When signed in, the bar shows your **avatar / name** and **Sign out**.
 
 ---
 
-## Sign in (optional) — why and how
+## Sign in and your account (optional)
 
 **Why sign in**
 
-- **Chat history** can be saved between visits (requires backend + database as deployed).
-- **Learning progress** (dots in the outline) can sync to your account.
-- **My profile** features: upload a **PDF textbook**, pick **appearance** (page + chat colors), manage books.
+- Chat history can persist (needs backend + database on the host).
+- Learning progress (dots in the outline) can **sync** to your account.
+- **My profile:** upload a **PDF textbook**, set **colors** (page + chat), manage books.
 
-**How**
+**How:** Use **Sign in** (Home, banner, or when opening **My profile**), usually with **Google** (Firebase). After sign-in you see **avatar** and **Sign out**.
 
-- Use the **Sign in** button (banner, **Home**, or **My profile**), usually with **Google** (Firebase).  
-- Details for developers: see `docs/firebase.md` in the repository.
+**Without an account** you can still use Learning Mode and Auto Grader; progress may stay **on this device only**.  
 
----
-
-# Learning Mode — detailed use
-<img width="1280" height="674" alt="image" src="https://github.com/user-attachments/assets/15242a43-174b-4211-9c61-12a447d6555a" />
-
-Learning Mode is the main study screen. Layout: **left** outline, **center** book pages, **right** chat.
-
-## First time you land here
-
-1. Read the short **welcome** text in the chat (how to use the outline and ask questions).
-2. If you are **signed in**, you may see **past chat sessions** in a side panel (depending on deployment)—you can open an old session or start fresh.
-
-## Left: Learning progress (outline)
-
-**What you see**
-
-- A **tree** of chapter and section titles.  
-- **Parentheses** show **printed book page numbers** (same as the physical textbook), e.g. `(pp. 7–14)`, `(p. 7)`.  
-- A **teal dot** = you marked this as **learned**; a **hollow** circle = **not learned** yet.
-
-**What to do**
-
-1. **Toggle learned / not learned**  
-   - Click the **dot** next to a row. For some chapters, toggling a parent can affect subsections (implementation follows the app logic).
-
-2. **Open book pages for a section**  
-   - Click the **text** of a row that has **page numbers** in parentheses.  
-   - The **center** column loads **images** of those pages. You can read along while chatting on the right.
-
-3. **Expand or collapse the tree**  
-   - **Expand all** / **Collapse all** help on long books.
-
-4. **Resize or hide the sidebar**  
-   - Drag the **vertical bar** at the right edge of the left column to change width.  
-   - Use the **collapse** control to hide the whole “Learning progress” strip and give more room to the center and chat; use the **reveal** control to show it again.
-
-5. **Which book?**  
-   - The title shows which textbook (e.g. **FCOS**). The active book is chosen in **My profile** when you use uploaded PDFs; built-in **FCOS** is the default for guests.
-
-## Center: Textbook (page preview)
-
-**What you see**
-
-- A header line: **Textbook: …** and **Pages A–B**. Those **A–B** are **book (printed) page numbers**, aligned with the **left** tree.  
-- **Prev** / **Next** and a line like **“Page 1 of N”** — here **1 of N** means the **1st image of N images** in the **current load**, *not* “printed page 1”.
-
-**What to do**
-
-1. Wait for images to load after you click a section in the tree or after the tutor matches a topic.  
-2. Use **Prev** / **Next** to step through all images in that batch.  
-3. Click an image to **enlarge** it in a lightbox (when supported).  
-4. **Hide** closes the center column; the chat still works. Use **Show textbook sidebar** (in the chat area) when the panel is hidden but page data exists.
-
-**Important:** Do not confuse **header “Pages 145–160”** (book) with **“Page 3 of 12”** under the buttons (image index in this batch).
-
-## Right: Chat
-
-**What to do**
-
-1. Type your question in the box and press **Enter** or the **send** button.  
-2. **Attach**  
-   - **Image / PDF** — use the file button; PDFs are subject to size limits.  
-   - **Screen capture** — use the monitor icon (browser will ask which window/screen to share) to attach a screenshot.  
-3. You can also **paste** an image from the clipboard into the input area (Ctrl+V / Cmd+V) when the page supports it.
-
-**Useful lines in the chat**
-
-- **“I already fully understand — Start a new question”**  
-  Stops the current “thread” and resets the in-page session so you can start a new topic. Use when switching units or problem sets.
-
-**Tips**
-
-- Say **section numbers** clearly (e.g. `3.2`, `Chapter 11`) so the backend can match the outline.  
-- You can also **not** type a section: click the section in the **left** tree first, then ask about what you see in the **center**.
-
-## Full-page “Learning progress” (optional)
-
-The app also exposes a **full page** just for the outline: open path **`/learning-bar`** in the app URL. Use it if you prefer a **large** progress view without the chat. **Learning Mode** is still the main place for chat + book together.
+**For hosting / Firebase / backend** configuration, see **`docs/firebase.md`** and the root **README** in the repository.
 
 ---
 
-# Auto Grader — detailed use
-<img width="410" height="328" alt="image" src="https://github.com/user-attachments/assets/a031869b-f560-4ae6-9d40-8d335af6343a" />
+## Learning Mode
 
-Auto Grader scores your **submitted work** against a **question file** (homework or exam image/PDF) and a separate **answer file** (your work).
+This is the main study screen: **left** = outline (learning progress), **center** = book pages, **right** = chat.
 
-## Step by step
+### First time
 
-1. Click **Auto Grader** in the top nav.  
-2. Under **Question file**, click **Choose question** and select a **PDF** or **image** that contains the questions.  
-3. Under **Answer file**, click **Choose answer** and select **your** PDF or image with your answers.  
-4. Click **Start grading** (or the app may show **“Grading…”** while it runs).  
-5. When finished, the page shows **per–sub-question scores** (e.g. `Q1`, `Q2`, …) and, when applicable, a **total** out of a max.
+1. Read the short **welcome** in the chat (how to use the tree and ask questions).
+2. If you are **signed in**, you may see **past chat sessions** in a side area (depends on deployment).
 
-**Rules**
+### Left: Learning progress (outline)
 
-- You must upload **both** files. If one is missing, the page shows an error.  
-- Typical formats: **PDF** or **PNG/JPG** (see the file picker and backend limits).
+- **Tree** of chapters and sections. **Parentheses** = **printed book page numbers** (match the physical book), e.g. `(pp. 7–14)`.
+- **Teal dot** = marked **learned**; **hollow** circle = **not learned** yet. Click the dot to toggle (some parent rows update children per app rules).
+- Click **section title text** (with page numbers) to **load** those book pages in the **center**.
+- **Expand all** / **Collapse all**; drag the **divider**; **collapse** the whole left strip for more room, **reveal** to show it again.
+- The header shows which **book** (e.g. **FCOS**). Guests default to the built-in book; **signed-in** users select PDFs in **My profile**.
 
-**If something fails**
+### Center: Textbook (page preview)
 
-- Read the **red error** text: network, backend, or file issues are explained there.  
-- Very large PDFs may be rejected—try a smaller export or images.
+- The line **Pages A–B** is **printed book** range, aligned with the **left** tree.
+- **Prev** / **Next** and **“Page 1 of N”** refer to **images in this load**: **1 of N** = **image** index, **not** a printed page number. Do **not** mix that up with the header **“Pages 145–160”**.
+- Wait for images after you pick a section or after a topic is **matched**. You can open images in a lightbox when the UI offers it. **Hide** closes the center; use **Show textbook sidebar** in the chat if the book panel is hidden but there is still content for this session.
 
-**When to use it**
+### Right: Chat
 
-- After you solve problems on paper or tablet, **scan or export** to PDF/image and run the grader for **quick feedback**, separate from a full **Learning Mode** lesson.
+- Type a question, **Enter** or **Send**.
+- **Attach:** file button for **image / PDF**; **monitor** icon for **screen capture** (the browser may ask for a target).
+- **Paste** images (Ctrl+V / Cmd+V) when supported.
+- **“I already fully understand — Start a new question”** ends the current thread (e.g. when changing chapters or problem sets).
+- **Tips:** name **section numbers** (`3.2`, `Chapter 11`, …) or **click the section** in the tree first, then ask about what you see in the **center**.
 
----
+### Optional: full-page learning progress
 
-# My profile — detailed use
-<img width="572" height="659" alt="image" src="https://github.com/user-attachments/assets/abda6457-cd83-43e1-bd47-3e2128379a00" />
-
-**My profile** is only available after you **open it while signed in**. If you are logged out, clicking it opens the **Sign in** flow.
-
-## Account
-
-- Shows **avatar** (if any), **display name**, and **email**.  
-- **Sign out** ends your session; you can sign in again anytime.
-
-## Textbooks and outlines
-
-**Purpose:** Choose which book drives **Learning progress** and **Learning Mode** (outline + PDF pages on the server).
-
-**Current textbook (dropdown)**  
-- Lists **FCOS (built-in)** and any **PDFs you uploaded**.  
-- Changing the selection updates **which outline and PDF** Learning Mode uses.
-
-**If an uploaded book is selected**
-
-- **Delete this uploaded textbook** — **permanently** removes that PDF, outline, and **learning bar data** for that book on the server (after you confirm).  
-- **Not available** for the built-in FCOS entry.
-
-**Sync and local cache**
-
-- **Sync textbook list with server** — Refreshes the list from the server (fixes stale or duplicate labels after network issues).  
-- **Clear uploaded books from this browser only** — Clears **local** storage entries for user uploads; **FCOS** stays. Use if the list looks “stuck”; then **Sync** again to reload from the server.
-
-**Upload new textbook (PDF)**
-
-1. Click **Choose file** under “Upload new textbook (PDF)”.  
-2. Pick a **.pdf** from your device.  
-3. The server **checks** that the document looks like a real **textbook or course book**; if it rejects, read the error (other document types should use **Auto Grader** instead).  
-4. If accepted, the server **builds an outline** in the same shape as FCOS and the new book appears in the dropdown.  
-5. The app may show **“Building outline…”** while processing.
-
-**Errors**
-
-- **Sign in to upload** if you are logged out.  
-- **File must be PDF** if you pick the wrong type.  
-- Rejection messages explain “not a textbook” or network failures.
-
-## Appearance
-
-- You can pick a **color preset** that updates **the page background** and the **Learning Mode chat panel** together so text stays readable.  
-- The choice is stored for your **browser profile** (implementation uses profile settings in the app).
-
-## Relationship to other pages
-
-- **Learning Mode** and **/learning-bar** both read the same **“current textbook”** selection.  
-- After you upload or change books, open **Learning Mode** again to use the new outline.
+Add **`/learning-bar`** to your app URL (e.g. `https://yoursite.example/learning-bar`). Same **outline and progress** as the **left** column, but **without** the three-column Learning Mode layout—use if you only want a large tree. **Main** reading + chat stays in **Learning Mode**. The **current textbook** is the same as in **My profile** / Learning Mode.
 
 ---
 
+## Auto Grader
+
+Auto Grader compares a **question** file (homework or exam) to your **answer** file. Both are usually **PDF** or **image** (see limits on the page and in the backend).
+
+1. Open **Auto Grader** from the top bar.
+2. **Choose question** and **Choose answer** (you need **both**).
+3. **Start grading** and wait until it finishes.
+4. Read **per-question** scores and any **total** shown.
+
+If it fails, read the **red** error (missing file, network, file too large, server error). Try smaller PDFs or images. Use this for **quick feedback** on written work; full lessons with the textbook are in **Learning Mode**.
+
+---
+
+## My profile
+
+Only when **signed in** (otherwise the app opens sign-in).
+
+**Account:** avatar, name, email, **Sign out**.
+
+**Textbooks**
+
+- **Current textbook** dropdown: **FCOS (built-in)** and **PDFs you uploaded**. This controls the outline and PDF used in **Learning Mode** and **`/learning-bar`**.
+- **Delete** an uploaded book (permanent: PDF, outline, and **progress data** for that book on the server)—not for built-in FCOS.
+- **Sync textbook list with server** if labels look wrong.
+- **Clear uploaded books from this browser only** clears local cache for your uploads; **FCOS** remains—then **Sync** again to reload.
+- **Upload new textbook (PDF):** the server checks that the file is a real **textbook**; if rejected, that flow is for course books only—**Auto Grader** is for arbitrary homework PDFs. While processing, you may see **“Building outline…”**
+
+**Appearance:** a **color preset** adjusts **page background** and the **chat panel** in Learning Mode. Stored in your app/browser profile per implementation.
+
+**After changing or uploading a book,** open **Learning Mode** again so the new outline and pages apply.
+
+---
+
+## Common questions and issues
+
+| Question / issue | What to do |
+|------------------|------------|
+| **Do I need an account?** | No for Learning Mode and Auto Grader. Yes for cloud sync, saved history (if deployed), and My profile. |
+| **“Pages 145–160” vs “Page 3 of 12”** | The first = **printed** range. “Page 3 of 12” = **3rd image** of 12 in **this** batch, not a printed page. |
+| **Book didn’t switch after upload** | Check **My profile** → current textbook, then re-open **Learning Mode**. **Sync** the list if it looks broken. |
+| **Grader says error** | You must provide **both** files; read the red message. Check size and format. |
+| **App can’t reach API / mixed content** | Needs correct HTTPS and API URL; ask the administrator. |
+| **Chinese 界面说明** | 仓库内 `docs/learning-mode-user.md` |
+| **Developers (API, env, code map)** | `docs/learning-mode-dev.md` / `docs/learning-mode-dev-en.md` |
+
+---
+
+*If the live deployment differs from this document, follow the on-screen UI and your host’s support.*
