@@ -4,8 +4,6 @@
 
 This guide describes the **Learning Mode** layout, what each area does, and how to use the outline tree, textbook preview, and chat together.
 
-**中文版：** [learning-mode-wiki.md](./learning-mode-wiki.md)
-
 ---
 
 ## 1. Layout overview
