@@ -1,4 +1,4 @@
-# My Learning Bar
+
 <img width="1271" height="679" alt="image" src="https://github.com/user-attachments/assets/0c945726-2c46-42ec-9a07-129b6b119172" />
 # Learning Mode — User Guide (Wiki)
 
