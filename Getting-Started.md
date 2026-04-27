@@ -54,10 +54,6 @@ Three columns:
 2. **Center — Textbook panel** — Page images for the matched section. **Pages** in the header are **book pages** (same as the tree). **Prev / Next** “Page x of y” is the **image index** in the current batch, not the book page number.
 3. **Right — Chat** — Ask questions; attach images or PDFs; use **Start a new question** to reset the session.
 
-**Longer user guide (English):** [`docs/learning-mode-user-en.md`](../learning-mode-user-en.md)  
-**中文用户指南:** [`docs/learning-mode-user.md`](../learning-mode-user.md)  
-**Developers / ops:** [`docs/learning-mode-dev-en.md`](../learning-mode-dev-en.md) · [`docs/learning-mode-dev.md`](../learning-mode-dev.md)
-
 ---
 
 ## Recommended workflow
@@ -95,10 +91,3 @@ Mark newly mastered sections in the left tree so the next session stays accurate
 
 ---
 
-## For developers
-
-Clone the repo, configure `backend/.env`, run FastAPI and Vite as in [`README.md`](../../README.md). API and deploy notes: [`docs/learning-mode-dev-en.md`](../learning-mode-dev-en.md).
-
----
-
-*Last aligned with the `main` branch app structure (nav: Home · Auto Grader · Learning Mode · My profile).*
