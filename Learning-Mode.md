@@ -1,62 +1,73 @@
-# Learning Mode
+# Learning Mode — User guide
 
-Learning Mode is the core feature of AI Tutor. It provides an interactive, chat-based tutoring experience grounded in your textbook.
+For **end users**: how to use the UI and understand page numbers vs chat. Technical details: [learning-mode-dev-en.md](./learning-mode-dev-en.md).
 
-## How to Use
+---
 
-1. Click **Learning Mode** in the navigation bar
-2. The AI will greet you and ask 3 diagnostic questions:
-   - Are you learning new content or reviewing for an exam?
-   - Which chapter/section have you reached so far?
-   - Which chapter(s) or section(s) do you want to study now?
-3. Answer all 3 questions in one message
-4. The AI will match the correct textbook section and begin teaching
+## 1. Layout overview
 
-## Interface Layout
+Learning Mode is usually split into three columns:
 
-The Learning Mode page has two panels:
+| Area | Purpose |
+|------|---------|
+| **Left** | **Learning progress**: outline tree + learned / not learned |
+| **Center** | **Textbook panel**: page preview, paging, hide |
+| **Right** | **Chat**: questions, replies, images, PDFs, screenshots (when allowed) |
 
-- **Left panel (Textbook)** — Shows the matched textbook section, reference pages, and page images. You can click any image to enlarge it.
-- **Right panel (Chat)** — Your conversation with the AI tutor.
+Use the top nav for Home, Auto Grader, My profile, etc.
 
-You can **drag the divider** between the two panels to resize them.
+---
 
-### Chat History Sidebar
+## 2. Left: Learning progress
 
-If you are signed in, a sidebar on the left shows your past conversations grouped by date:
+- Tree of **chapter → section** for the current book (e.g. FCOS).  
+- Numbers in parentheses are **printed book page numbers** (same as the textbook TOC).
 
-- **Today / Yesterday / This Week / This Month / Earlier**
-- Click any conversation to reload it
-- Click the **+** button to start a new chat
-- Hover over a conversation and click the trash icon to delete it
-- Use the search bar (appears when you have 4+ conversations) to filter
+**Dots:** solid green = learned; hollow = not learned. Click to toggle.
 
-## Features During a Session
+**Section titles with page ranges:** click the title to open that range in the **center** preview (use Prev/Next for multiple pages).
 
-### Textbook Reference
-When the AI matches a topic, the left panel automatically opens and shows:
-- The matched section name and page range
-- Textbook page images you can browse with arrow buttons
-- Click any image to view it full-size
+**Expand all / Collapse all** and **sidebar collapse** help with long outlines and screen space.
 
-### Image & PDF Upload
-You can attach images or PDFs to your messages:
-- Click the **attachment icon** next to the input box
-- Select image files (JPG, PNG) or a PDF file (up to 14 MB)
-- The AI can read and respond to handwritten work, diagrams, or textbook screenshots
+---
 
-### Teaching Method
-The AI uses **Polya's method** for problem-solving:
-1. **Understand the problem** — Make sure you know what is being asked
-2. **Devise a plan** — Identify the approach before jumping to a solution
-3. **Carry out the plan** — Work through the steps
-4. **Look back** — Review and verify the answer
+## 3. Center: Textbook panel
 
-The AI will guide you through each phase rather than giving you the answer directly.
+- **Textbook:** matched section name (matches the tree).  
+- **Pages:** **printed book page range** (same as the left tree), not raw PDF file page index.
 
-## Tips
+**“Page x of y”** under Prev/Next means image **x** of **y** in the **current preview batch**, not the book’s printed page number.
 
-- Be specific about which section you want to study (e.g., "Section 5.2 Induction")
-- If the AI matches the wrong section, tell it and it will correct itself
-- You can ask follow-up questions at any time
-- Upload a photo of your handwritten proof to get feedback on it
+**Hide** hides the panel; use **Show textbook sidebar** in chat when needed.
+
+Some images open larger on click (lightbox).
+
+---
+
+## 4. Right: Chat
+
+Ask in plain language; attach images or PDFs; use screenshot when supported.
+
+Mentioning sections (e.g. `5.1`, `Chapter 11`) helps. You can also open pages from the **left** first, then ask about them.
+
+**“I already fully understand — Start a new question”** resets the session for a new topic or problem.
+
+For very short questions like “what is induction”, you may get a **one-sentence** answer. If you always get long structured replies, contact your project maintainer (it may depend on the deployed version or configuration).
+
+---
+
+## 5. Example flows
+
+**A — From the tree:** find section → click title → preview in center → ask on the right → update dots.
+
+**B — Ask first:** type or paste on the right → if a section matches, center header and pages update → use Prev/Next.
+
+---
+
+## 6. Sign-in and data
+
+Without an account, Learning Mode often still works; progress may stay on the device. Signed-in behavior depends on server and Firebase setup (see `docs/firebase.md` or your maintainer).
+
+---
+
+*If the live UI differs from this guide, trust the deployed product.*
