@@ -3,7 +3,7 @@
 ## What is AI Tutor?
 <img width="769" height="533" alt="image" src="https://github.com/user-attachments/assets/e55d2688-af60-4179-bc81-3f32c01ebdda" />
 
-AI Tutor is a web app for **college-level math** study. It connects a **chat tutor** to a **textbook outline** (built-in **FOCS / FCOS** or a **PDF** you upload after sign-in), shows **book page images** next to the chat, and includes an **Auto Grader** that scores a **question file** plus your **answer file** (PDF or images).
+AI Tutor is a web app for **math-heavy courses in college** study. It connects a **chat tutor** to a **textbook outline** (built-in **FOCS / FCOS** or a **PDF** you upload after sign-in), shows **book page images** next to the chat, and includes an **Auto Grader** that scores a **question file** plus your **answer file** (PDF or images).
 
 You do **not** need an account for **Learning Mode** or **Auto Grader**. Signing in unlocks **saved chat** (when the deployment supports it), **synced learning progress**, and **My profile** (custom textbooks, appearance, account).
 
@@ -48,7 +48,7 @@ When signed in, the bar shows your **avatar / name** and **Sign out**.
 ---
 
 ## Learning Mode
-<img width="1276" height="677" alt="image" src="https://github.com/user-attachments/assets/90a265c4-0b9e-484a-bb3f-de4ea84f9679" />
+<img width="1500" height="677" alt="image" src="https://github.com/user-attachments/assets/90a265c4-0b9e-484a-bb3f-de4ea84f9679" />
 
 This is the main study screen: **left** = outline (learning progress), **center** = book pages, **right** = chat.
 
