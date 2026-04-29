@@ -24,3 +24,4 @@ In this project, we hope to support **efficient, lightweight learning** for math
 Our goal is not to replace the course or the textbook, but to make learning easier.
 
 If you’re learning FOCS or other courses with us—welcome, and happy studying.
+
