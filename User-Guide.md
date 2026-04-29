@@ -42,8 +42,6 @@ You do **not** need an account for **Learning Mode** or **Auto Grader**. Signing
 
 **Without an account** you can still use Learning Mode and Auto Grader; progress may stay **on this device only**.  
 
-**For hosting / Firebase / backend** configuration, see **`docs/firebase.md`** and the root **README** in the repository.
-
 ---
 
 ## Learning Mode
