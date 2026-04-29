@@ -25,3 +25,6 @@ Our goal is not to replace the course or the textbook, but to make learning easi
 
 If you’re learning FOCS or other courses with us—welcome, and happy studying.
 
+## Acknowledgements
+
+We would also like to express our sincere thanks to **Deep Learning and Tensor Lab (Columbia University)** and **RCOS (Rensselaer Polytechnic Institute)** for their support and the community spirit that inspires this project.
