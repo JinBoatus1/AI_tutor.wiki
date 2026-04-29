@@ -20,10 +20,10 @@ You do **not** need an account for **Learning Mode** or **Auto Grader**. Signing
 <img width="666" height="78" alt="image" src="https://github.com/user-attachments/assets/9ecb8f23-3ce9-4019-9887-4d853b526212" />
 
 
-| **Home** | Landing; entry points to **Learning Mode** and **Sign in**. |
-| **Learning Mode** | Main tutor: **outline** + **book** + **chat** (three columns). |
-| **Auto Grader** | Upload **question** and **answer** files for automatic scoring. |
-| **My profile** | Textbooks, appearance, account. |
+**Home** Landing; entry points to **Learning Mode** and **Sign in**. 
+**Learning Mode** Main tutor: **outline** + **book** + **chat** (three columns). 
+**Auto Grader** Upload **question** and **answer** files for automatic scoring. 
+**My profile** Textbooks, appearance, account. 
 
 When signed in, the bar shows your **avatar / name** and **Sign out**.
 
