@@ -45,7 +45,8 @@ You do **not** need an account for **Learning Mode** or **Auto Grader**. Signing
 ---
 
 ## Learning Mode
-<img width="1500" height="660" alt="image" src="https://github.com/user-attachments/assets/90a265c4-0b9e-484a-bb3f-de4ea84f9679" />
+
+<img src="https://github.com/user-attachments/assets/90a265c4-0b9e-484a-bb3f-de4ea84f9679" style="width: auto; height: 660px; max-width: 100%;">
 
 This is the main study screen: **left** = outline (learning progress), **center** = book pages, **right** = chat.
 
