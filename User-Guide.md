@@ -17,6 +17,7 @@ You do **not** need an account for **Learning Mode** or **Auto Grader**. Signing
 ---
 
 ## Top navigation
+<img width="666" height="78" alt="image" src="https://github.com/user-attachments/assets/9ecb8f23-3ce9-4019-9887-4d853b526212" />
 
 | Link | Who can use it | What it does |
 |------|----------------|--------------|
