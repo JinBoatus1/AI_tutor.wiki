@@ -1,6 +1,6 @@
 ## FOCS
 
-This page is dedicated to **FOCS**(Foundation of Computer Science) learning, because **Dr.Xiaoyang** introduced and taught FOCS to many of us, and we’re also grateful to **Prof.Malik** for writing a great book that we rely on.
+This page is dedicated to **FOCS**(Foundation of Computer Science) learning, while **Dr.Xiaoyang** introduced and taught FOCS to many of us, and we’re also grateful to **Prof.Malik** for writing a great book that we rely on.
 
 In our team, a large number of members take FOCS. The course covers **29 chapters**—it is broad, dense, and math-heavy. At the same time, it is one of the most important foundations for computer science, so it’s not something we can (or should) skip.
 
