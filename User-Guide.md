@@ -11,7 +11,7 @@ You do **not** need an account for **Learning Mode** or **Auto Grader**. Signing
 
 ## How to open the app
 
-1. Open the URL your team publishes, **or**
+1. Open (https://ai-tutor-e7f2.vercel.app/), **or**
 2. **Run locally:** clone the repo, start the backend (`uvicorn`) and frontend (`npm run dev`) as in the root **README**.
 
 Use a **modern browser** (Chrome, Firefox, Safari, Edge). If you see **mixed content** or API errors, the deployment may be wrong (HTTPS, `VITE_API_URL`)—contact whoever hosts the app.
